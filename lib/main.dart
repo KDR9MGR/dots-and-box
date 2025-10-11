@@ -9,7 +9,7 @@ class GameMove {
   final bool isHorizontal;
   final int player;
   final List<BoxCompletion> completedBoxes;
-  
+
   GameMove({
     required this.row,
     required this.col,
@@ -23,12 +23,8 @@ class BoxCompletion {
   final int row;
   final int col;
   final int player;
-  
-  BoxCompletion({
-    required this.row,
-    required this.col,
-    required this.player,
-  });
+
+  BoxCompletion({required this.row, required this.col, required this.player});
 }
 
 void main() async {
@@ -81,11 +77,8 @@ class Player {
   final String initial;
   int score;
 
-  Player({
-    required this.name,
-    required this.color,
-    this.score = 0,
-  }) : initial = name.isNotEmpty ? name[0].toUpperCase() : 'P';
+  Player({required this.name, required this.color, this.score = 0})
+    : initial = name.isNotEmpty ? name[0].toUpperCase() : 'P';
 }
 
 // Main Menu Screen
@@ -100,11 +93,7 @@ class MainMenuScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF667EEA),
-              Color(0xFF764BA2),
-              Color(0xFF6366F1),
-            ],
+            colors: [Color(0xFF667EEA), Color(0xFF764BA2), Color(0xFF6366F1)],
             stops: [0.0, 0.5, 1.0],
           ),
         ),
@@ -114,7 +103,7 @@ class MainMenuScreen extends StatelessWidget {
             child: Column(
               children: [
                 const Spacer(flex: 2),
-                
+
                 // Game Title Section
                 Column(
                   children: [
@@ -132,37 +121,39 @@ class MainMenuScreen extends StatelessWidget {
                         children: [
                           Text(
                             'DOTS & BOXES',
-                            style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                              fontSize: 42,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              letterSpacing: 2,
-                              shadows: [
-                                Shadow(
-                                  blurRadius: 20.0,
-                                  color: Colors.black.withOpacity(0.3),
-                                  offset: const Offset(0, 4),
+                            style: Theme.of(context).textTheme.headlineLarge
+                                ?.copyWith(
+                                  fontSize: 42,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                  letterSpacing: 2,
+                                  shadows: [
+                                    Shadow(
+                                      blurRadius: 20.0,
+                                      color: Colors.black.withOpacity(0.3),
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
                           ),
                           const SizedBox(height: 12),
                           Text(
                             'Connect the dots, claim the boxes!',
-                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontSize: 18,
-                              color: Colors.white.withOpacity(0.9),
-                              fontWeight: FontWeight.w500,
-                            ),
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white.withOpacity(0.9),
+                                  fontWeight: FontWeight.w500,
+                                ),
                           ),
                         ],
                       ),
                     ),
                   ],
                 ),
-                
+
                 const Spacer(flex: 2),
-                
+
                 // Game Mode Options
                 Column(
                   children: [
@@ -193,9 +184,9 @@ class MainMenuScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                
+
                 const Spacer(flex: 3),
-                
+
                 // Footer
                 Container(
                   padding: const EdgeInsets.all(16),
@@ -208,7 +199,7 @@ class MainMenuScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 24),
               ],
             ),
@@ -260,11 +251,7 @@ class MainMenuScreen extends StatelessWidget {
                       color: color.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(
-                      icon,
-                      size: 24,
-                      color: Colors.white,
-                    ),
+                    child: Icon(icon, size: 24, color: Colors.white),
                   ),
                   const SizedBox(width: 20),
                   Expanded(
@@ -332,11 +319,7 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF667EEA),
-              Color(0xFF764BA2),
-              Color(0xFF6366F1),
-            ],
+            colors: [Color(0xFF667EEA), Color(0xFF764BA2), Color(0xFF6366F1)],
             stops: [0.0, 0.5, 1.0],
           ),
         ),
@@ -364,16 +347,17 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
                     const SizedBox(width: 16),
                     Text(
                       'Game Setup',
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                          ),
                     ),
                   ],
                 ),
-                
+
                 const SizedBox(height: 32),
-                
+
                 // Grid Size Selection
                 Container(
                   padding: const EdgeInsets.all(24),
@@ -389,11 +373,12 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
                     children: [
                       Text(
                         'Grid Size',
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              fontSize: 24,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
                       ),
                       const SizedBox(height: 12),
                       Text(
@@ -409,17 +394,32 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
                         runSpacing: 12,
                         alignment: WrapAlignment.center,
                         children: [
-                          _buildGridSizeOption(4, 'Classic', '4×4 boxes', Icons.grid_4x4),
-                          _buildGridSizeOption(6, 'Medium', '6×6 boxes', Icons.grid_view),
-                          _buildGridSizeOption(8, 'Large', '8×8 boxes', Icons.apps),
+                          _buildGridSizeOption(
+                            4,
+                            'Classic',
+                            '4×4 boxes',
+                            Icons.grid_4x4,
+                          ),
+                          _buildGridSizeOption(
+                            6,
+                            'Medium',
+                            '6×6 boxes',
+                            Icons.grid_view,
+                          ),
+                          _buildGridSizeOption(
+                            8,
+                            'Large',
+                            '8×8 boxes',
+                            Icons.apps,
+                          ),
                         ],
                       ),
                     ],
                   ),
                 ),
-                
+
                 const SizedBox(height: 32),
-                
+
                 // Player Count Selection
                 Container(
                   padding: const EdgeInsets.all(24),
@@ -435,11 +435,12 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
                     children: [
                       Text(
                         'Players',
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              fontSize: 24,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
                       ),
                       const SizedBox(height: 12),
                       Text(
@@ -461,53 +462,58 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
                     ],
                   ),
                 ),
-                 
-                 const SizedBox(height: 40),
-                 
-                 // Start Game Button
-                 Container(
-                   width: double.infinity,
-                   height: 60,
-                   child: ElevatedButton(
-                     onPressed: () => Navigator.push(
-                       context,
-                       MaterialPageRoute(
-                         builder: (context) => PlayerSetupScreen(
-                           playerCount: selectedPlayerCount,
-                           gridSize: selectedGridSize,
-                         ),
-                       ),
-                     ),
-                     style: ElevatedButton.styleFrom(
-                       backgroundColor: Colors.white,
-                       foregroundColor: const Color(0xFF6366F1),
-                       shape: RoundedRectangleBorder(
-                         borderRadius: BorderRadius.circular(20),
-                       ),
-                       elevation: 8,
-                     ),
-                     child: Text(
-                       'Start Game',
-                       style: const TextStyle(
-                         fontSize: 18,
-                         fontWeight: FontWeight.w700,
-                       ),
-                     ),
-                   ),
-                 ),
-                 
-                 const SizedBox(height: 24),
-               ],
-             ),
-           ),
-         ),
-       ),
-     );
+
+                const SizedBox(height: 40),
+
+                // Start Game Button
+                Container(
+                  width: double.infinity,
+                  height: 60,
+                  child: ElevatedButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => PlayerSetupScreen(
+                          playerCount: selectedPlayerCount,
+                          gridSize: selectedGridSize,
+                        ),
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF6366F1),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      elevation: 8,
+                    ),
+                    child: Text(
+                      'Start Game',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
-  Widget _buildGridSizeOption(int gridSize, String title, String subtitle, IconData icon) {
+  Widget _buildGridSizeOption(
+    int gridSize,
+    String title,
+    String subtitle,
+    IconData icon,
+  ) {
     bool isSelected = selectedGridSize == gridSize;
-    
+
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -518,32 +524,30 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
         width: 140,
         height: 120,
         decoration: BoxDecoration(
-          color: isSelected 
+          color: isSelected
               ? Colors.white.withOpacity(0.25)
               : Colors.white.withOpacity(0.15),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected 
+            color: isSelected
                 ? Colors.white.withOpacity(0.8)
                 : Colors.white.withOpacity(0.3),
             width: isSelected ? 2 : 1,
           ),
-          boxShadow: isSelected ? [
-            BoxShadow(
-              color: Colors.white.withOpacity(0.2),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ] : null,
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.white.withOpacity(0.2),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ]
+              : null,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              size: 32,
-              color: Colors.white,
-            ),
+            Icon(icon, size: 32, color: Colors.white),
             const SizedBox(height: 8),
             Text(
               title,
@@ -569,7 +573,7 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
 
   Widget _buildModernPlayerCountButton(BuildContext context, int count) {
     bool isSelected = selectedPlayerCount == count;
-    
+
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -580,29 +584,31 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
         width: 140,
         height: 140,
         decoration: BoxDecoration(
-          color: isSelected 
+          color: isSelected
               ? Colors.white.withOpacity(0.25)
               : Colors.white.withOpacity(0.15),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: isSelected 
+            color: isSelected
                 ? Colors.white.withOpacity(0.8)
                 : Colors.white.withOpacity(0.3),
             width: isSelected ? 2 : 1,
           ),
-          boxShadow: isSelected ? [
-            BoxShadow(
-              color: Colors.white.withOpacity(0.2),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ] : [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 20,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.white.withOpacity(0.2),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ]
+              : [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -643,7 +649,11 @@ class PlayerSetupScreen extends StatefulWidget {
   final int playerCount;
   final int gridSize;
 
-  const PlayerSetupScreen({super.key, required this.playerCount, required this.gridSize});
+  const PlayerSetupScreen({
+    super.key,
+    required this.playerCount,
+    required this.gridSize,
+  });
 
   @override
   State<PlayerSetupScreen> createState() => _PlayerSetupScreenState();
@@ -652,7 +662,7 @@ class PlayerSetupScreen extends StatefulWidget {
 class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
   List<TextEditingController> nameControllers = [];
   List<Color> selectedColors = [];
-  
+
   final List<Color> availableColors = [
     Colors.red,
     Colors.blue,
@@ -690,11 +700,7 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF667EEA),
-              Color(0xFF764BA2),
-              Color(0xFF6366F1),
-            ],
+            colors: [Color(0xFF667EEA), Color(0xFF764BA2), Color(0xFF6366F1)],
             stops: [0.0, 0.5, 1.0],
           ),
         ),
@@ -726,16 +732,18 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
                         children: [
                           Text(
                             'Setup Players',
-                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                ),
                           ),
                           Text(
                             '${widget.playerCount} players • ${widget.gridSize}×${widget.gridSize} grid',
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Colors.white.withOpacity(0.8),
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: Colors.white.withOpacity(0.8),
+                                ),
                           ),
                         ],
                       ),
@@ -743,7 +751,7 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
                   ],
                 ),
               ),
-              
+
               // Players list
               Expanded(
                 child: ListView.builder(
@@ -754,7 +762,7 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
                   },
                 ),
               ),
-              
+
               // Start Game Button
               Padding(
                 padding: const EdgeInsets.all(24.0),
@@ -804,10 +812,7 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.15),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.3),
-          width: 1,
-        ),
+        border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.1),
@@ -839,8 +844,8 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
                 ),
                 child: Center(
                   child: Text(
-                    nameControllers[index].text.isNotEmpty 
-                        ? nameControllers[index].text[0].toUpperCase() 
+                    nameControllers[index].text.isNotEmpty
+                        ? nameControllers[index].text[0].toUpperCase()
                         : 'P',
                     style: const TextStyle(
                       color: Colors.white,
@@ -875,9 +880,9 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 20),
-          
+
           // Name input
           Container(
             decoration: BoxDecoration(
@@ -897,9 +902,7 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
               ),
               decoration: InputDecoration(
                 labelText: 'Enter your name',
-                labelStyle: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
-                ),
+                labelStyle: TextStyle(color: Colors.white.withOpacity(0.7)),
                 prefixIcon: Icon(
                   Icons.person_rounded,
                   color: Colors.white.withOpacity(0.7),
@@ -910,9 +913,9 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
               onChanged: (value) => setState(() {}),
             ),
           ),
-          
+
           const SizedBox(height: 20),
-          
+
           // Color selection
           Text(
             'Choose Your Color',
@@ -923,21 +926,24 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          
+
           Wrap(
             spacing: 12,
             runSpacing: 12,
             children: availableColors.map((color) {
               bool isSelected = selectedColors[index] == color;
-              bool isUsedByOther = selectedColors.contains(color) && 
-                                 selectedColors.indexOf(color) != index;
-              
+              bool isUsedByOther =
+                  selectedColors.contains(color) &&
+                  selectedColors.indexOf(color) != index;
+
               return GestureDetector(
-                onTap: isUsedByOther ? null : () {
-                  setState(() {
-                    selectedColors[index] = color;
-                  });
-                },
+                onTap: isUsedByOther
+                    ? null
+                    : () {
+                        setState(() {
+                          selectedColors[index] = color;
+                        });
+                      },
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   width: 48,
@@ -946,7 +952,9 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
                     color: color,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: isSelected ? Colors.white : Colors.white.withOpacity(0.3),
+                      color: isSelected
+                          ? Colors.white
+                          : Colors.white.withOpacity(0.3),
                       width: isSelected ? 4 : 2,
                     ),
                     boxShadow: [
@@ -959,15 +967,23 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
                     ],
                   ),
                   child: isUsedByOther
-                      ? const Icon(Icons.close_rounded, color: Colors.white, size: 24)
+                      ? const Icon(
+                          Icons.close_rounded,
+                          color: Colors.white,
+                          size: 24,
+                        )
                       : isSelected
-                          ? const Icon(Icons.check_rounded, color: Colors.white, size: 24)
-                          : null,
+                      ? const Icon(
+                          Icons.check_rounded,
+                          color: Colors.white,
+                          size: 24,
+                        )
+                      : null,
                 ),
               );
             }).toList(),
           ),
-          
+
           if (isUsedByOther(index)) ...[
             const SizedBox(height: 12),
             Container(
@@ -1005,7 +1021,7 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
       ),
     );
   }
-  
+
   bool isUsedByOther(int currentIndex) {
     for (int i = 0; i < selectedColors.length; i++) {
       if (i != currentIndex) {
@@ -1033,17 +1049,17 @@ class _PlayerSetupScreenState extends State<PlayerSetupScreen> {
     // Create player list
     List<Player> players = [];
     for (int i = 0; i < widget.playerCount; i++) {
-      players.add(Player(
-        name: nameControllers[i].text.trim(),
-        color: selectedColors[i],
-      ));
+      players.add(
+        Player(name: nameControllers[i].text.trim(), color: selectedColors[i]),
+      );
     }
 
     // Navigate to game screen
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (context) => GameScreen(players: players, gridSize: widget.gridSize),
+        builder: (context) =>
+            GameScreen(players: players, gridSize: widget.gridSize),
       ),
       (route) => false,
     );
@@ -1064,23 +1080,23 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> {
   late int gridSize; // Dynamic grid size based on selection
   late int actualGridSize; // Grid size for boxes
-  
+
   int currentPlayer = 0;
   late List<Player> players;
-  
+
   // Grid state
   List<List<bool>> horizontalLines = [];
   List<List<bool>> verticalLines = [];
   List<List<int?>> boxOwners = []; // null = unclaimed, player index
-  
+
   bool gameEnded = false;
-  
+
   // Dot selection state
   Offset? selectedDot;
-  
+
   // Undo functionality
   List<GameMove> moveHistory = [];
-  
+
   // Turn indication
   bool showTurnIndicator = false;
 
@@ -1100,57 +1116,57 @@ class _GameScreenState extends State<GameScreen> {
       actualGridSize + 1,
       (i) => List.generate(actualGridSize, (j) => false),
     );
-    
+
     // Initialize vertical lines (actualGridSize rows, actualGridSize+1 columns)
     verticalLines = List.generate(
       actualGridSize,
       (i) => List.generate(actualGridSize + 1, (j) => false),
     );
-    
+
     // Initialize box owners
     boxOwners = List.generate(
       actualGridSize,
       (i) => List.generate(actualGridSize, (j) => null),
     );
-    
+
     currentPlayer = 0;
     // Reset all player scores
     for (var player in players) {
       player.score = 0;
     }
     gameEnded = false;
-    
+
     // Reset game state
     selectedDot = null;
     moveHistory.clear();
     showTurnIndicator = false;
   }
-  
+
   void undoLastMove() {
     if (moveHistory.isEmpty || gameEnded) return;
-    
+
     setState(() {
       GameMove lastMove = moveHistory.removeLast();
-      
+
       // Remove the line
       if (lastMove.isHorizontal) {
         horizontalLines[lastMove.row][lastMove.col] = false;
       } else {
         verticalLines[lastMove.row][lastMove.col] = false;
       }
-      
+
       // Undo completed boxes
       for (BoxCompletion box in lastMove.completedBoxes) {
         boxOwners[box.row][box.col] = -1;
         players[box.player].score--;
       }
-      
+
       // Restore previous player
       currentPlayer = lastMove.player;
-      
+
       // Clear selection
       selectedDot = null;
-      
+
       // Reset game end state
       gameEnded = false;
     });
@@ -1158,62 +1174,78 @@ class _GameScreenState extends State<GameScreen> {
 
   void drawHorizontalLine(int row, int col) {
     if (horizontalLines[row][col] || gameEnded) return;
-    
+
     setState(() {
       horizontalLines[row][col] = true;
-      
+
       // Award 10 points for drawing a line
       players[currentPlayer].score += 10;
-      
+
       // Record completed boxes for undo
       List<BoxCompletion> completedBoxes = [];
-      bool boxCompleted = checkForCompletedBoxes(row, col, true, completedBoxes);
-      
+      bool boxCompleted = checkForCompletedBoxes(
+        row,
+        col,
+        true,
+        completedBoxes,
+      );
+
       // Record this move
-      moveHistory.add(GameMove(
-        row: row,
-        col: col,
-        isHorizontal: true,
-        player: currentPlayer,
-        completedBoxes: completedBoxes,
-      ));
-      
+      moveHistory.add(
+        GameMove(
+          row: row,
+          col: col,
+          isHorizontal: true,
+          player: currentPlayer,
+          completedBoxes: completedBoxes,
+        ),
+      );
+
       if (!boxCompleted) {
-        currentPlayer = (currentPlayer + 1) % players.length; // Switch to next player
+        currentPlayer =
+            (currentPlayer + 1) % players.length; // Switch to next player
         _showTurnIndicator();
       }
-      
+
       checkGameEnd();
     });
   }
 
   void drawVerticalLine(int row, int col) {
     if (verticalLines[row][col] || gameEnded) return;
-    
+
     setState(() {
       verticalLines[row][col] = true;
-      
+
       // Award 10 points for drawing a line
       players[currentPlayer].score += 10;
-      
+
       // Record completed boxes for undo
       List<BoxCompletion> completedBoxes = [];
-      bool boxCompleted = checkForCompletedBoxes(row, col, false, completedBoxes);
-      
+      bool boxCompleted = checkForCompletedBoxes(
+        row,
+        col,
+        false,
+        completedBoxes,
+      );
+
       // Record this move
-      moveHistory.add(GameMove(
-        row: row,
-        col: col,
-        isHorizontal: false,
-        player: currentPlayer,
-        completedBoxes: completedBoxes,
-      ));
-      
+      moveHistory.add(
+        GameMove(
+          row: row,
+          col: col,
+          isHorizontal: false,
+          player: currentPlayer,
+          completedBoxes: completedBoxes,
+        ),
+      );
+
       if (!boxCompleted) {
-        currentPlayer = (currentPlayer + 1) % players.length; // Switch to next player
+        currentPlayer =
+            (currentPlayer + 1) % players.length; // Switch to next player
         _showTurnIndicator();
       }
-      
+
       checkGameEnd();
     });
   }
@@ -1222,7 +1254,7 @@ class _GameScreenState extends State<GameScreen> {
     setState(() {
       showTurnIndicator = true;
     });
-    
+
     Future.delayed(const Duration(seconds: 2), () {
       if (mounted) {
         setState(() {
@@ -1231,7 +1263,7 @@ class _GameScreenState extends State<GameScreen> {
       }
     });
   }
-  
+
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -1241,7 +1273,7 @@ class _GameScreenState extends State<GameScreen> {
       ),
     );
   }
-  
+
   void _showFoulMessage(String message) {
     showDialog(
       context: context,
@@ -1262,10 +1294,7 @@ class _GameScreenState extends State<GameScreen> {
               ),
             ],
           ),
-          content: Text(
-            message,
-            style: TextStyle(fontSize: 16),
-          ),
+          content: Text(message, style: TextStyle(fontSize: 16)),
           backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
@@ -1291,16 +1320,23 @@ class _GameScreenState extends State<GameScreen> {
     );
   }
 
-  bool checkForCompletedBoxes(int row, int col, bool isHorizontal, [List<BoxCompletion>? completedBoxes]) {
+  bool checkForCompletedBoxes(
+    int row,
+    int col,
+    bool isHorizontal, [
+    List<BoxCompletion>? completedBoxes,
+  ]) {
     bool anyBoxCompleted = false;
-    
+
     if (isHorizontal) {
       // Check boxes above and below this horizontal line
       if (row > 0) {
         if (isBoxComplete(row - 1, col)) {
           boxOwners[row - 1][col] = currentPlayer;
           players[currentPlayer].score += 25; // 25 points for completing a box
-          completedBoxes?.add(BoxCompletion(row: row - 1, col: col, player: currentPlayer));
+          completedBoxes?.add(
+            BoxCompletion(row: row - 1, col: col, player: currentPlayer),
+          );
           anyBoxCompleted = true;
         }
       }
@@ -1308,7 +1344,9 @@ class _GameScreenState extends State<GameScreen> {
         if (isBoxComplete(row, col)) {
           boxOwners[row][col] = currentPlayer;
           players[currentPlayer].score += 25; // 25 points for completing a box
-          completedBoxes?.add(BoxCompletion(row: row, col: col, player: currentPlayer));
+          completedBoxes?.add(
+            BoxCompletion(row: row, col: col, player: currentPlayer),
+          );
           anyBoxCompleted = true;
         }
       }
@@ -1318,7 +1356,9 @@ class _GameScreenState extends State<GameScreen> {
         if (isBoxComplete(row, col - 1)) {
           boxOwners[row][col - 1] = currentPlayer;
           players[currentPlayer].score += 25; // 25 points for completing a box
-          completedBoxes?.add(BoxCompletion(row: row, col: col - 1, player: currentPlayer));
+          completedBoxes?.add(
+            BoxCompletion(row: row, col: col - 1, player: currentPlayer),
+          );
           anyBoxCompleted = true;
         }
       }
@@ -1326,12 +1366,14 @@ class _GameScreenState extends State<GameScreen> {
         if (isBoxComplete(row, col)) {
           boxOwners[row][col] = currentPlayer;
           players[currentPlayer].score += 25; // 25 points for completing a box
-          completedBoxes?.add(BoxCompletion(row: row, col: col, player: currentPlayer));
+          completedBoxes?.add(
+            BoxCompletion(row: row, col: col, player: currentPlayer),
+          );
           anyBoxCompleted = true;
         }
       }
     }
-    
+
     return anyBoxCompleted;
   }
 
@@ -1339,17 +1381,17 @@ class _GameScreenState extends State<GameScreen> {
     if (row < 0 || row >= actualGridSize || col < 0 || col >= actualGridSize) {
       return false;
     }
-    
+
     return horizontalLines[row][col] && // top
-           horizontalLines[row + 1][col] && // bottom
-           verticalLines[row][col] && // left
-           verticalLines[row][col + 1]; // right
+        horizontalLines[row + 1][col] && // bottom
+        verticalLines[row][col] && // left
+        verticalLines[row][col + 1]; // right
   }
 
   void checkGameEnd() {
     int totalBoxes = actualGridSize * actualGridSize;
     int completedBoxes = 0;
-    
+
     // Count actual completed boxes from boxOwners array
     for (int row = 0; row < actualGridSize; row++) {
       for (int col = 0; col < actualGridSize; col++) {
@@ -1358,7 +1400,7 @@ class _GameScreenState extends State<GameScreen> {
         }
       }
     }
-    
+
     if (completedBoxes == totalBoxes) {
       gameEnded = true;
       // Show winner screen after a short delay
@@ -1378,10 +1420,10 @@ class _GameScreenState extends State<GameScreen> {
 
   String getWinner() {
     if (players.isEmpty) return "No players";
-    
+
     int maxScore = players.map((p) => p.score).reduce((a, b) => a > b ? a : b);
     List<Player> winners = players.where((p) => p.score == maxScore).toList();
-    
+
     if (winners.length == 1) {
       return winners.first.name;
     } else if (winners.length == players.length) {
@@ -1393,27 +1435,28 @@ class _GameScreenState extends State<GameScreen> {
 
   Map<int, int> getBoxesClaimed() {
     Map<int, int> boxesClaimed = {};
-    
+
     // Initialize all players with 0 boxes
     for (int i = 0; i < players.length; i++) {
       boxesClaimed[i] = 0;
     }
-    
+
     // Count boxes for each player
     for (int row = 0; row < actualGridSize; row++) {
       for (int col = 0; col < actualGridSize; col++) {
         if (boxOwners[row][col] != null) {
-          boxesClaimed[boxOwners[row][col]!] = (boxesClaimed[boxOwners[row][col]!] ?? 0) + 1;
+          boxesClaimed[boxOwners[row][col]!] =
+              (boxesClaimed[boxOwners[row][col]!] ?? 0) + 1;
         }
       }
     }
-    
+
     return boxesClaimed;
   }
 
   void _showWinnerScreen() {
     final boxesClaimed = getBoxesClaimed();
-    
+
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -1429,7 +1472,9 @@ class _GameScreenState extends State<GameScreen> {
             Navigator.of(context).pop();
             Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(builder: (context) => const PlayerCountScreen()),
+              MaterialPageRoute(
+                builder: (context) => const PlayerCountScreen(),
+              ),
               (route) => false,
             );
           },
@@ -1446,11 +1491,7 @@ class _GameScreenState extends State<GameScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF667EEA),
-              Color(0xFF764BA2),
-              Color(0xFF6366F1),
-            ],
+            colors: [Color(0xFF667EEA), Color(0xFF764BA2), Color(0xFF6366F1)],
             stops: [0.0, 0.5, 1.0],
           ),
         ),
@@ -1472,11 +1513,16 @@ class _GameScreenState extends State<GameScreen> {
                         ),
                       ),
                       child: IconButton(
-                        icon: const Icon(Icons.arrow_back_ios_rounded, color: Colors.white),
+                        icon: const Icon(
+                          Icons.arrow_back_ios_rounded,
+                          color: Colors.white,
+                        ),
                         onPressed: () {
                           Navigator.pushAndRemoveUntil(
                             context,
-                            MaterialPageRoute(builder: (context) => const MainMenuScreen()),
+                            MaterialPageRoute(
+                              builder: (context) => const MainMenuScreen(),
+                            ),
                             (route) => false,
                           );
                         },
@@ -1486,20 +1532,24 @@ class _GameScreenState extends State<GameScreen> {
                     Expanded(
                       child: Text(
                         'Dots & Boxes',
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 24,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 24,
+                            ),
                       ),
                     ),
                   ],
                 ),
               ),
-              
+
               // Score and player info
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 child: Wrap(
                   alignment: WrapAlignment.spaceEvenly,
                   spacing: 12,
@@ -1507,46 +1557,52 @@ class _GameScreenState extends State<GameScreen> {
                   children: players.asMap().entries.map((entry) {
                     int index = entry.key;
                     Player player = entry.value;
-                    return _buildModernPlayerInfo(player, currentPlayer == index && !gameEnded);
+                    return _buildModernPlayerInfo(
+                      player,
+                      currentPlayer == index && !gameEnded,
+                    );
                   }).toList(),
                 ),
               ),
-              
+
               // Game grid
               Expanded(
-            child: Center(
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  child: CustomPaint(
-                    painter: GameGridPainter(
-                      horizontalLines: horizontalLines,
-                      verticalLines: verticalLines,
-                      boxOwners: boxOwners,
-                      players: players,
-                      onHorizontalLineTap: drawHorizontalLine,
-                      onVerticalLineTap: drawVerticalLine,
-                      actualGridSize: actualGridSize,
-                      selectedDot: selectedDot,
-                    ),
-                    child: GestureDetector(
-                      onTap: () {
-                        // Handle taps on the grid - we'll use onTapDown for position
-                      },
-                      onTapDown: (details) {
-                        // Handle taps on the grid
-                        final RenderBox renderBox = context.findRenderObject() as RenderBox;
-                        final localPosition = renderBox.globalToLocal(details.globalPosition);
-                        handleGridTap(localPosition, renderBox.size);
-                      },
+                child: Center(
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      child: CustomPaint(
+                        painter: GameGridPainter(
+                          horizontalLines: horizontalLines,
+                          verticalLines: verticalLines,
+                          boxOwners: boxOwners,
+                          players: players,
+                          onHorizontalLineTap: drawHorizontalLine,
+                          onVerticalLineTap: drawVerticalLine,
+                          actualGridSize: actualGridSize,
+                          selectedDot: selectedDot,
+                        ),
+                        child: GestureDetector(
+                          onTap: () {
+                            // Handle taps on the grid - we'll use onTapDown for position
+                          },
+                          onTapDown: (details) {
+                            // Handle taps on the grid
+                            final RenderBox renderBox =
+                                context.findRenderObject() as RenderBox;
+                            final localPosition = renderBox.globalToLocal(
+                              details.globalPosition,
+                            );
+                            handleGridTap(localPosition, renderBox.size);
+                          },
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-          
+
               // Turn indicator and instructions
               if (!gameEnded)
                 Container(
@@ -1594,7 +1650,7 @@ class _GameScreenState extends State<GameScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        selectedDot == null 
+                        selectedDot == null
                             ? "Tap a dot to start drawing a line"
                             : "Tap an adjacent dot to complete the line",
                         style: TextStyle(
@@ -1607,13 +1663,18 @@ class _GameScreenState extends State<GameScreen> {
                       if (showTurnIndicator)
                         Container(
                           margin: const EdgeInsets.only(top: 12),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             color: players[currentPlayer].color,
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: players[currentPlayer].color.withOpacity(0.3),
+                                color: players[currentPlayer].color.withOpacity(
+                                  0.3,
+                                ),
                                 blurRadius: 8,
                                 offset: const Offset(0, 2),
                               ),
@@ -1631,19 +1692,20 @@ class _GameScreenState extends State<GameScreen> {
                     ],
                   ),
                 ),
-          
+
               // Game controls
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-
                     const SizedBox(height: 16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         _buildModernGameButton(
-                          onPressed: moveHistory.isNotEmpty && !gameEnded ? undoLastMove : null,
+                          onPressed: moveHistory.isNotEmpty && !gameEnded
+                              ? undoLastMove
+                              : null,
                           icon: Icons.undo_rounded,
                           label: 'Undo',
                           color: const Color(0xFFF59E0B),
@@ -1670,23 +1732,25 @@ class _GameScreenState extends State<GameScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: isActive 
+        color: isActive
             ? Colors.white.withOpacity(0.25)
             : Colors.white.withOpacity(0.15),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isActive 
+          color: isActive
               ? Colors.white.withOpacity(0.6)
               : Colors.white.withOpacity(0.3),
           width: isActive ? 2 : 1,
         ),
-        boxShadow: isActive ? [
-          BoxShadow(
-            color: Colors.white.withOpacity(0.2),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ] : null,
+        boxShadow: isActive
+            ? [
+                BoxShadow(
+                  color: Colors.white.withOpacity(0.2),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ]
+            : null,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1745,10 +1809,7 @@ class _GameScreenState extends State<GameScreen> {
         icon: Icon(icon, size: 20),
         label: Text(
           label,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 14,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
@@ -1765,40 +1826,58 @@ class _GameScreenState extends State<GameScreen> {
 
   void handleGridTap(Offset localPosition, Size size) {
     if (gameEnded) return;
-    
+
     // Use the same grid calculation logic as GameGridPainter for consistency
     final int gridDots = actualGridSize + 1; // Number of dots in each direction
-    final double availableSize = size.width < size.height ? size.width : size.height;
+    final double availableSize = size.width < size.height
+        ? size.width
+        : size.height;
     final double cellSize = availableSize / gridDots;
     final double totalGridSize = cellSize * (gridDots - 1); // Total grid size
-    
+
     // Center the grid within the canvas (exact same as GameGridPainter)
     final double offsetX = (size.width - totalGridSize) / 2;
     final double offsetY = (size.height - totalGridSize) / 2;
-    
+
     // Adjust tap position to account for grid centering
     final double x = localPosition.dx - offsetX;
     final double y = localPosition.dy - offsetY;
+
+    // Enhanced coordinate calculation with sub-pixel precision
+    final double preciseX = x / cellSize;
+    final double preciseY = y / cellSize;
     
-    // Calculate which dot was tapped with improved precision
-    final int dotX = (x / cellSize).round();
-    final int dotY = (y / cellSize).round();
-    
+    // Calculate which dot was tapped with improved precision using proper rounding
+    final int dotX = (preciseX + 0.5).floor();
+    final int dotY = (preciseY + 0.5).floor();
+
     // Check if tap is close enough to a dot (using grid-relative coordinates)
     final double dotCenterX = dotX * cellSize;
     final double dotCenterY = dotY * cellSize;
     final double distance = ((x - dotCenterX) * (x - dotCenterX) + (y - dotCenterY) * (y - dotCenterY));
+
+    // Enhanced adaptive tap radius based on grid size and screen density
+    // Smaller radius for larger grids to prevent accidental taps
+    final double baseTapRadius = cellSize * 0.4; // Base radius
+    final double gridSizeMultiplier = actualGridSize <= 4 
+        ? 1.0 
+        : actualGridSize <= 6 
+        ? 0.85 
+        : 0.7; // Reduce radius for larger grids
     
-    // Adaptive tap radius based on grid size for better UX
-    final double dotTapRadius = cellSize * 0.3; // 30% of cell size
+    // Additional scaling based on cell size to maintain consistent feel
+    final double cellSizeMultiplier = cellSize < 40 ? 0.8 : cellSize > 80 ? 1.2 : 1.0;
     
+    final double dotTapRadius = baseTapRadius * gridSizeMultiplier * cellSizeMultiplier;
+
     if (distance > dotTapRadius * dotTapRadius) return; // Tap too far from dot
-    
+
     // Ensure dot is within grid bounds (dots go from 0 to actualGridSize inclusive)
-    if (dotX < 0 || dotX > actualGridSize || dotY < 0 || dotY > actualGridSize) return;
-    
+    if (dotX < 0 || dotX > actualGridSize || dotY < 0 || dotY > actualGridSize)
+      return;
+
     final Offset tappedDot = Offset(dotX.toDouble(), dotY.toDouble());
-    
+
     setState(() {
       if (selectedDot == null) {
         // First dot selection
@@ -1815,47 +1894,61 @@ class _GameScreenState extends State<GameScreen> {
           selectedDot = null; // Clear selection after successful line
         } else {
           // Invalid connection attempt
-          _showFoulMessage("Invalid move: Dots must be adjacent (horizontal or vertical only)!");
+          _showFoulMessage(
+            "Invalid move: Dots must be adjacent (horizontal or vertical only)!",
+          );
           selectedDot = tappedDot; // Select the new dot instead
         }
       }
     });
   }
-  
+
   bool _canDrawLineBetweenDots(Offset dot1, Offset dot2) {
     final int x1 = dot1.dx.toInt();
     final int y1 = dot1.dy.toInt();
     final int x2 = dot2.dx.toInt();
     final int y2 = dot2.dy.toInt();
-    
+
     // Check if dots are adjacent (horizontal or vertical, no diagonal)
     final int deltaX = (x2 - x1).abs();
     final int deltaY = (y2 - y1).abs();
-    
+
     return (deltaX == 1 && deltaY == 0) || (deltaX == 0 && deltaY == 1);
   }
-  
+
   void _drawLineBetweenDots(Offset dot1, Offset dot2) {
     final int x1 = dot1.dx.toInt();
     final int y1 = dot1.dy.toInt();
     final int x2 = dot2.dx.toInt();
     final int y2 = dot2.dy.toInt();
-    
+
     if (x1 == x2) {
       // Vertical line between dots
       final int row = [y1, y2].reduce((a, b) => a < b ? a : b);
       final int col = x1;
-      // Ensure bounds are correct for vertical lines
-      if (col >= 0 && col <= actualGridSize && row >= 0 && row < actualGridSize) {
-        drawVerticalLine(row, col);
+      // Ensure bounds are correct for vertical lines (actualGridSize rows, actualGridSize+1 columns)
+      if (col >= 0 &&
+          col <= actualGridSize &&
+          row >= 0 &&
+          row < actualGridSize) {
+        // Check if line doesn't already exist before drawing
+        if (!verticalLines[row][col]) {
+          drawVerticalLine(row, col);
+        }
       }
     } else if (y1 == y2) {
       // Horizontal line between dots
       final int row = y1;
       final int col = [x1, x2].reduce((a, b) => a < b ? a : b);
-      // Ensure bounds are correct for horizontal lines
-      if (row >= 0 && row <= actualGridSize && col >= 0 && col < actualGridSize) {
-        drawHorizontalLine(row, col);
+      // Ensure bounds are correct for horizontal lines (actualGridSize+1 rows, actualGridSize columns)
+      if (row >= 0 &&
+          row <= actualGridSize &&
+          col >= 0 &&
+          col < actualGridSize) {
+        // Check if line doesn't already exist before drawing
+        if (!horizontalLines[row][col]) {
+          drawHorizontalLine(row, col);
+        }
       }
     }
   }
@@ -1898,10 +1991,7 @@ class PlayerInfo extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            'Score: $score',
-            style: const TextStyle(fontSize: 14),
-          ),
+          Text('Score: $score', style: const TextStyle(fontSize: 14)),
         ],
       ),
     );
@@ -1933,73 +2023,95 @@ class GameGridPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // Calculate grid dimensions and centering (exact same as handleGridTap)
     final int gridDots = actualGridSize + 1; // Number of dots in each direction
-    final double availableSize = size.width < size.height ? size.width : size.height;
+    final double availableSize = size.width < size.height
+        ? size.width
+        : size.height;
     final double cellSize = availableSize / gridDots;
     final double totalGridSize = cellSize * (gridDots - 1); // Total grid size
-    
+
     // Center the grid within the canvas (exact same as handleGridTap)
     final double offsetX = (size.width - totalGridSize) / 2;
     final double offsetY = (size.height - totalGridSize) / 2;
-    
+
     // Paint for dots
     final dotPaint = Paint()
       ..color = Colors.black
       ..style = PaintingStyle.fill;
-    
-    // Paint for lines
+
+    // Calculate adaptive line widths based on grid size
+    final double baseLineWidth = cellSize * 0.06; // Base line width relative to cell
+    final double adaptiveLineWidth = (baseLineWidth < 2 ? 2 : baseLineWidth > 4 ? 4 : baseLineWidth);
+    final double potentialLineWidth = adaptiveLineWidth * 0.7;
+
+    // Paint for lines with adaptive width
     final linePaint = Paint()
       ..color = Colors.black
-      ..strokeWidth = 3
+      ..strokeWidth = adaptiveLineWidth
       ..style = PaintingStyle.stroke;
-    
-    // Paint for potential lines (lighter)
+
+    // Paint for potential lines (lighter) with adaptive width
     final potentialLinePaint = Paint()
       ..color = Colors.grey.shade300
-      ..strokeWidth = 2
+      ..strokeWidth = potentialLineWidth
       ..style = PaintingStyle.stroke;
-    
+
     // Paint for selected dot - enhanced visibility
     final selectedDotPaint = Paint()
       ..color = Colors.orange
       ..style = PaintingStyle.fill;
-    
+
+    // Calculate adaptive stroke widths for visual elements
+    final double adaptiveRingWidth = adaptiveLineWidth * 1.2;
+    final double adaptiveOuterRingWidth = adaptiveLineWidth * 2.0;
+    final double adaptiveValidConnectionLineWidth = adaptiveLineWidth * 1.8;
+
     final selectedDotRingPaint = Paint()
       ..color = Colors.orange
-      ..strokeWidth = 4
+      ..strokeWidth = adaptiveRingWidth
       ..style = PaintingStyle.stroke;
-    
+
     final selectedDotOuterRingPaint = Paint()
       ..color = Colors.orange.withOpacity(0.3)
-      ..strokeWidth = 8
+      ..strokeWidth = adaptiveOuterRingWidth
       ..style = PaintingStyle.stroke;
-    
+
     // Paint for valid connection dots - enhanced visibility
     final validConnectionDotPaint = Paint()
       ..color = Colors.lightGreen
       ..style = PaintingStyle.fill;
-    
+
     final validConnectionRingPaint = Paint()
       ..color = Colors.green
-      ..strokeWidth = 3
+      ..strokeWidth = adaptiveRingWidth
       ..style = PaintingStyle.stroke;
-    
-    // Paint for valid connection lines - enhanced visibility
+
+    // Paint for valid connection lines - enhanced visibility with adaptive width
     final validConnectionLinePaint = Paint()
       ..color = Colors.orange.withOpacity(0.7)
-      ..strokeWidth = 6
+      ..strokeWidth = adaptiveValidConnectionLineWidth
       ..style = PaintingStyle.stroke;
+
+    // Calculate adaptive dot sizes based on grid size and cell size
+    final double baseDotSize = cellSize * 0.08; // Base dot size relative to cell
+    final double normalDotRadius = (baseDotSize < 3 ? 3 : baseDotSize > 6 ? 6 : baseDotSize);
+    final double selectedDotRadius = normalDotRadius * 1.8;
+    final double selectedRingRadius = normalDotRadius * 2.2;
+    final double selectedOuterRingRadius = normalDotRadius * 2.8;
+    final double validConnectionDotRadius = normalDotRadius * 1.5;
+    final double validConnectionRingRadius = normalDotRadius * 1.8;
 
     // Draw dots
     for (int i = 0; i <= actualGridSize; i++) {
       for (int j = 0; j <= actualGridSize; j++) {
         final double x = offsetX + j * cellSize;
         final double y = offsetY + i * cellSize;
-        
+
         // Check if this is the selected dot
-        bool isSelected = selectedDot != null && 
-                         selectedDot!.dx.toInt() == j && 
-                         selectedDot!.dy.toInt() == i;
-        
+        bool isSelected =
+            selectedDot != null &&
+            selectedDot!.dx.toInt() == j &&
+            selectedDot!.dy.toInt() == i;
+
         // Check if this is a valid connection from selected dot
         bool isValidConnection = false;
         if (selectedDot != null && !isSelected) {
@@ -2007,70 +2119,48 @@ class GameGridPainter extends CustomPainter {
           final int selectedY = selectedDot!.dy.toInt();
           final int deltaX = (j - selectedX).abs();
           final int deltaY = (i - selectedY).abs();
-          isValidConnection = (deltaX == 1 && deltaY == 0) || (deltaX == 0 && deltaY == 1);
+          isValidConnection =
+              (deltaX == 1 && deltaY == 0) || (deltaX == 0 && deltaY == 1);
         }
-        
+
         if (isSelected) {
-          // Draw selected dot with enhanced highlighting
-          canvas.drawCircle(Offset(x, y), 12, selectedDotOuterRingPaint);
-          canvas.drawCircle(Offset(x, y), 8, selectedDotRingPaint);
-          canvas.drawCircle(Offset(x, y), 6, selectedDotPaint);
+          // Draw selected dot with enhanced highlighting scaled to grid size
+          canvas.drawCircle(Offset(x, y), selectedOuterRingRadius, selectedDotOuterRingPaint);
+          canvas.drawCircle(Offset(x, y), selectedRingRadius, selectedDotRingPaint);
+          canvas.drawCircle(Offset(x, y), selectedDotRadius, selectedDotPaint);
         } else if (isValidConnection) {
-          // Draw valid connection dot with green highlight
-          canvas.drawCircle(Offset(x, y), 8, validConnectionRingPaint);
-          canvas.drawCircle(Offset(x, y), 6, validConnectionDotPaint);
+          // Draw valid connection dot with green highlight scaled to grid size
+          canvas.drawCircle(Offset(x, y), validConnectionRingRadius, validConnectionRingPaint);
+          canvas.drawCircle(Offset(x, y), validConnectionDotRadius, validConnectionDotPaint);
         } else {
-          // Draw normal dot
-          canvas.drawCircle(Offset(x, y), 4, dotPaint);
+          // Draw normal dot with adaptive size
+          canvas.drawCircle(Offset(x, y), normalDotRadius, dotPaint);
         }
       }
     }
-    
-    // Draw potential horizontal lines (light gray)
-    for (int i = 0; i <= actualGridSize; i++) {
-      for (int j = 0; j < actualGridSize; j++) {
-        if (!horizontalLines[i][j]) {
-          final double startX = offsetX + j * cellSize + 4;
-          final double endX = offsetX + (j + 1) * cellSize - 4;
-          final double y = offsetY + i * cellSize;
-          canvas.drawLine(
-            Offset(startX, y),
-            Offset(endX, y),
-            potentialLinePaint,
-          );
-        }
-      }
-    }
-    
-    // Draw potential vertical lines (light gray)
-    for (int i = 0; i < actualGridSize; i++) {
-      for (int j = 0; j <= actualGridSize; j++) {
-        if (!verticalLines[i][j]) {
-          final double x = offsetX + j * cellSize;
-          final double startY = offsetY + i * cellSize + 4;
-          final double endY = offsetY + (i + 1) * cellSize - 4;
-          canvas.drawLine(
-            Offset(x, startY),
-            Offset(x, endY),
-            potentialLinePaint,
-          );
-        }
-      }
-    }
-    
+
+    // Note: Removed general potential line drawing to prevent confusion
+    // Only specific potential lines are shown when a dot is selected
+
     // Draw potential lines (when a dot is selected)
     if (selectedDot != null) {
       final int selectedX = selectedDot!.dx.toInt();
       final int selectedY = selectedDot!.dy.toInt();
-      
+
       // Draw potential horizontal lines to valid connections
       if (selectedX > 0) {
         // Check if line doesn't already exist
         bool lineExists = horizontalLines[selectedY][selectedX - 1];
         if (!lineExists) {
           canvas.drawLine(
-            Offset(offsetX + (selectedX - 1) * cellSize, offsetY + selectedY * cellSize),
-            Offset(offsetX + selectedX * cellSize, offsetY + selectedY * cellSize),
+            Offset(
+              offsetX + (selectedX - 1) * cellSize,
+              offsetY + selectedY * cellSize,
+            ),
+            Offset(
+              offsetX + selectedX * cellSize,
+              offsetY + selectedY * cellSize,
+            ),
             validConnectionLinePaint,
           );
         }
@@ -2080,21 +2170,33 @@ class GameGridPainter extends CustomPainter {
         bool lineExists = horizontalLines[selectedY][selectedX];
         if (!lineExists) {
           canvas.drawLine(
-            Offset(offsetX + selectedX * cellSize, offsetY + selectedY * cellSize),
-            Offset(offsetX + (selectedX + 1) * cellSize, offsetY + selectedY * cellSize),
+            Offset(
+              offsetX + selectedX * cellSize,
+              offsetY + selectedY * cellSize,
+            ),
+            Offset(
+              offsetX + (selectedX + 1) * cellSize,
+              offsetY + selectedY * cellSize,
+            ),
             validConnectionLinePaint,
           );
         }
       }
-      
+
       // Draw potential vertical lines to valid connections
       if (selectedY > 0) {
         // Check if line doesn't already exist
         bool lineExists = verticalLines[selectedY - 1][selectedX];
         if (!lineExists) {
           canvas.drawLine(
-            Offset(offsetX + selectedX * cellSize, offsetY + (selectedY - 1) * cellSize),
-            Offset(offsetX + selectedX * cellSize, offsetY + selectedY * cellSize),
+            Offset(
+              offsetX + selectedX * cellSize,
+              offsetY + (selectedY - 1) * cellSize,
+            ),
+            Offset(
+              offsetX + selectedX * cellSize,
+              offsetY + selectedY * cellSize,
+            ),
             validConnectionLinePaint,
           );
         }
@@ -2104,67 +2206,65 @@ class GameGridPainter extends CustomPainter {
         bool lineExists = verticalLines[selectedY][selectedX];
         if (!lineExists) {
           canvas.drawLine(
-            Offset(offsetX + selectedX * cellSize, offsetY + selectedY * cellSize),
-            Offset(offsetX + selectedX * cellSize, offsetY + (selectedY + 1) * cellSize),
+            Offset(
+              offsetX + selectedX * cellSize,
+              offsetY + selectedY * cellSize,
+            ),
+            Offset(
+              offsetX + selectedX * cellSize,
+              offsetY + (selectedY + 1) * cellSize,
+            ),
             validConnectionLinePaint,
           );
         }
       }
     }
-    
-    // Draw actual horizontal lines
+
+    // Calculate adaptive dot clearance based on dot size
+    final double dotClearance = normalDotRadius + 1;
+
+    // Draw actual horizontal lines with improved positioning
     for (int i = 0; i <= actualGridSize; i++) {
       for (int j = 0; j < actualGridSize; j++) {
         if (horizontalLines[i][j]) {
-          final double startX = offsetX + j * cellSize + 4;
-          final double endX = offsetX + (j + 1) * cellSize - 4;
+          final double startX = offsetX + j * cellSize + dotClearance;
+          final double endX = offsetX + (j + 1) * cellSize - dotClearance;
           final double y = offsetY + i * cellSize;
-          canvas.drawLine(
-            Offset(startX, y),
-            Offset(endX, y),
-            linePaint,
-          );
+          canvas.drawLine(Offset(startX, y), Offset(endX, y), linePaint);
         }
       }
     }
-    
-    // Draw actual vertical lines
+
+    // Draw actual vertical lines with improved positioning
     for (int i = 0; i < actualGridSize; i++) {
       for (int j = 0; j <= actualGridSize; j++) {
         if (verticalLines[i][j]) {
           final double x = offsetX + j * cellSize;
-          final double startY = offsetY + i * cellSize + 4;
-          final double endY = offsetY + (i + 1) * cellSize - 4;
-          canvas.drawLine(
-            Offset(x, startY),
-            Offset(x, endY),
-            linePaint,
-          );
+          final double startY = offsetY + i * cellSize + dotClearance;
+          final double endY = offsetY + (i + 1) * cellSize - dotClearance;
+          canvas.drawLine(Offset(x, startY), Offset(x, endY), linePaint);
         }
       }
     }
-    
+
     // Draw completed boxes
     for (int i = 0; i < boxOwners.length; i++) {
       for (int j = 0; j < boxOwners.length; j++) {
         if (boxOwners[i][j] != null) {
           final playerIndex = boxOwners[i][j]!;
           final player = players[playerIndex];
-          
+
           final boxPaint = Paint()
             ..color = player.color.withOpacity(0.3)
             ..style = PaintingStyle.fill;
-          
+
           final double left = offsetX + j * cellSize + 8;
           final double top = offsetY + i * cellSize + 8;
           final double right = offsetX + (j + 1) * cellSize - 8;
           final double bottom = offsetY + (i + 1) * cellSize - 8;
-          
-          canvas.drawRect(
-            Rect.fromLTRB(left, top, right, bottom),
-            boxPaint,
-          );
-          
+
+          canvas.drawRect(Rect.fromLTRB(left, top, right, bottom), boxPaint);
+
           // Draw player initial in the center of the box
           final textPainter = TextPainter(
             text: TextSpan(
@@ -2178,10 +2278,10 @@ class GameGridPainter extends CustomPainter {
             textDirection: TextDirection.ltr,
           );
           textPainter.layout();
-          
+
           final double centerX = (left + right) / 2 - textPainter.width / 2;
           final double centerY = (top + bottom) / 2 - textPainter.height / 2;
-          
+
           textPainter.paint(canvas, Offset(centerX, centerY));
         }
       }
@@ -2210,10 +2310,7 @@ class WinnerShowcaseScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Sort players by score (highest first)
-    List<MapEntry<int, Player>> sortedPlayers = players
-        .asMap()
-        .entries
-        .toList()
+    List<MapEntry<int, Player>> sortedPlayers = players.asMap().entries.toList()
       ..sort((a, b) => b.value.score.compareTo(a.value.score));
 
     final winner = sortedPlayers.first.value;
@@ -2255,11 +2352,7 @@ class WinnerShowcaseScreen extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.amber, width: 2),
                 ),
-                child: Icon(
-                  Icons.emoji_events,
-                  size: 48,
-                  color: Colors.amber,
-                ),
+                child: Icon(Icons.emoji_events, size: 48, color: Colors.amber),
               ),
               const SizedBox(height: 16),
 
@@ -2317,12 +2410,12 @@ class WinnerShowcaseScreen extends StatelessWidget {
                         margin: const EdgeInsets.only(bottom: 8),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: isWinner 
+                          color: isWinner
                               ? Colors.amber.withOpacity(0.2)
                               : Colors.white.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isWinner 
+                            color: isWinner
                                 ? Colors.amber.withOpacity(0.5)
                                 : Colors.white.withOpacity(0.2),
                           ),
@@ -2349,7 +2442,7 @@ class WinnerShowcaseScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 12),
-                            
+
                             // Player color indicator
                             Container(
                               width: 16,
@@ -2357,11 +2450,14 @@ class WinnerShowcaseScreen extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: player.color,
                                 shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white, width: 2),
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 2,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 12),
-                            
+
                             // Player info
                             Expanded(
                               child: Column(
@@ -2385,7 +2481,7 @@ class WinnerShowcaseScreen extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            
+
                             // Score
                             Text(
                               '${player.score}',
@@ -2418,7 +2514,9 @@ class WinnerShowcaseScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(color: Colors.white.withOpacity(0.3)),
+                          side: BorderSide(
+                            color: Colors.white.withOpacity(0.3),
+                          ),
                         ),
                       ),
                     ),
